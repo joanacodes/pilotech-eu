@@ -34,7 +34,7 @@ robots.txt, sitemap.xml, site.webmanifest, favicon.ico, apple-touch-icon.png
 ## Contact et avis
 
 - **Barre mobile** (écrans de moins de 768 px) : boutons « Téléphoner » (`tel:`) et « E-mail ».
-  Le bouton E-mail ouvre une fenêtre avec nom, e-mail et message, envoyée par FormSubmit à `info.pilotech@gmail.com`
+  Le bouton E-mail ouvre une fenêtre avec nom, e-mail et message, envoyée par FormSubmit à `fabrice.pilotech@gmail.com`
   (attribut `action` du formulaire `#contact`). Si l'envoi direct échoue, le formulaire est envoyé classiquement
   et FormSubmit redirige vers `merci.html`. Au tout premier envoi depuis un nouveau domaine, FormSubmit peut
   demander de confirmer l'adresse par e-mail (lien « Activate form » à cliquer une fois).
