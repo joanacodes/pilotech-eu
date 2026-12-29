@@ -450,7 +450,7 @@ html.no-preloader .preloader, html:not(.js) .preloader { display: none; }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 html.has-dialog { overflow: hidden; }
 
-/* Page de remerciement (retour FormSubmit sans JavaScript) */
+/* Page de remerciement (retour après un envoi sans JavaScript) */
 .thanks-page { min-height: 100vh; display: grid; place-items: center; padding: 2rem 1.25rem; color: rgba(230, 240, 255, .82); background: linear-gradient(155deg, var(--tekno-950), var(--tekno-800)); }
 .thanks { max-width: 34rem; text-align: center; display: grid; gap: 1rem; justify-items: center; }
 .thanks-logo { width: 180px; height: auto; margin-bottom: 1rem; }
