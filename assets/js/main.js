@@ -205,7 +205,7 @@
   }
 
 
-  /* ---------- Formulaires FormSubmit (fenêtre e-mail et formulaire de devis) ---------- */
+  /* ---------- Formulaires (fenêtre e-mail et formulaire de devis) : service d'envoi Pilotech ---------- */
   function doneHTML(title, extra) {
     return '<div class="contact-done" role="status">' +
       '<span class="done-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
@@ -243,18 +243,24 @@
       var label = form.querySelector("[data-submit-label]");
       var labelText = label.textContent;
       btn.disabled = true; label.textContent = "Envoi en cours…";
-      window.fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
-        method: "POST", headers: { Accept: "application/json" }, body: new FormData(form)
+      if (error) error.hidden = true;
+      var controle = window.AbortController ? new AbortController() : null;
+      var minuteur = setTimeout(function () { if (controle) controle.abort(); }, 15000);
+      window.fetch(form.action, {
+        method: "POST", headers: { Accept: "application/json" }, body: new FormData(form),
+        signal: controle ? controle.signal : undefined
       })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (r) { return r.json(); })
         .then(function (data) {
-          if (data && (data.success === false || data.success === "false")) throw new Error(data.message || "refus");
+          clearTimeout(minuteur);
+          if (!data || data.ok !== true) throw new Error((data && data.message) || "refus");
           onSuccess();
         })
         .catch(function () {
-          /* Repli : envoi classique, FormSubmit redirige ensuite vers merci.html */
+          /* Service injoignable ou délai dépassé : on le dit, avec le téléphone ; le visiteur peut réessayer */
+          clearTimeout(minuteur);
           btn.disabled = false; label.textContent = labelText;
-          form.submit();
+          if (error) { error.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant, ou appelez-nous au 01 85 44 12 53."; error.hidden = false; }
         });
     });
   }
@@ -268,7 +274,7 @@
     });
   }
 
-  /* ---------- Fenêtre « Nous écrire » (FormSubmit) ---------- */
+  /* ---------- Fenêtre « Nous écrire » ---------- */
   function initContact() {
     var dialog = document.getElementById("contact");
     if (!dialog) return;
